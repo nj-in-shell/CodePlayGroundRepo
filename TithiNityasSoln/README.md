@@ -1,7 +1,6 @@
-﻿
-# TithiNityasSoln - Vedic Calendar Calculator 🕉️
+﻿# TithiNityasSoln - Vedic Calendar Calculator 🕉️
 
-A C++20 command-line application for Hindu lunar calendar calculations with Nitya Devi mapping.
+A modular C++20 library and command-line application for Hindu lunar calendar calculations with Nitya Devi mapping.
 
 ---
 
@@ -13,9 +12,41 @@ This tool converts Paksha (lunar phase) and Tithi (lunar day) names into canonic
 - Nitya Devi deity associations
 - JSON output for programmatic use
 
-**Version:** 1.5.0  
+**Version:** 2.0.0 (Modular Architecture)  
 **Language:** C++20  
 **Platform:** Windows (cross-platform compatible)
+
+---
+
+## 🏗️ Architecture
+
+### **Project Structure**
+
+```
+TithiNityasProj/
+├── include/tithi/        # Public API headers
+│   ├── types.h          # Core data structures
+│   └── data.h    # Data table declarations
+├── src/       # Implementation files
+│   └── data.cpp  # Data table implementations
+└── TithiNityasProj.cpp  # Main CLI application
+```
+
+### **Modular Design (v2.0.0)**
+
+The codebase is organized into reusable modules:
+
+- **`types.h`** - Core data structures (Paksha, TithiResult, NityaDeviInfo, OneResult)
+- **`data.h/.cpp`** - Canonical tithi names, synonyms, Nitya Devi mappings
+- **`TithiNityasProj.cpp`** - CLI application (parsing, I/O, mode runners)
+
+**Benefits:**
+- ✅ Reusable core logic for future web backend
+- ✅ Clear separation of concerns
+- ✅ Easier testing and maintenance
+- ✅ Foundation for library extraction
+
+**Future:** Extract into separate library project (`TithiNityasLib`) for use by web APIs and GUI applications.
 
 ---
 
@@ -336,7 +367,14 @@ Tithi  : 11 (Ekadashi)  # Corrected from "ekadshi"
 
 ## 📝 Version History
 
-### v1.5.0 (2025-01-24) - Current
+### v2.0.0 (2025-01-25) - Modular Architecture ⭐ Current
+- ✅ **Modular design:** Extracted types and data into separate headers
+- ✅ **Namespace organization:** All core types in `namespace tithi`
+- ✅ **Reusable foundation:** Prepared for library extraction
+- ✅ **Enhanced documentation:** Comprehensive code comments
+- 🔜 **Coming next:** String utils, parser, calculator modules
+
+### v1.5.0 (2025-01-24)
 - ✅ Nitya Devi mapping
 - ✅ Unicode/UTF-8 handling fixes
 - ✅ `--no-header` flag for CI
@@ -345,6 +383,27 @@ Tithi  : 11 (Ekadashi)  # Corrected from "ekadshi"
 
 ### v1.0.0 (2025-01)
 - Initial release with core functionality
+
+---
+
+## 🔮 Future Roadmap
+
+### Phase 2: Complete Library Extraction (In Progress)
+- [ ] Extract `string_utils.h/.cpp` - IAST, normalization, Levenshtein
+- [ ] Extract `parser.h/.cpp` - Parsing logic
+- [ ] Extract `calculator.h/.cpp` - Business logic
+- [ ] Extract `formatter.h/.cpp` - JSON output
+
+### Phase 3: Separate Projects
+- [ ] Create `TithiNityasLib` static library project
+- [ ] Create `TithiNityasCLI` executable project
+- [ ] Create `TithiNityasTests` unit test project
+
+### Phase 4: Web Integration
+- [ ] Design REST API (`POST /api/nitya` endpoint)
+- [ ] Integrate with Vedic calendar API (location → Paksha + Tithi)
+- [ ] Create web frontend with geolocation
+- [ ] Deploy as web service
 
 ---
 
@@ -359,6 +418,3 @@ This is a learning project. Suggestions and feedback welcome via issues!
 MIT License - See [../LICENSE](../LICENSE)
 
 **Part of CodePlayGroundRepo** - Personal learning projects
-```
-
----

@@ -10,9 +10,30 @@
 
 | Date | Solution | Topics | Status | Details |
 |------|----------|--------|--------|---------|
-| 2025-01-24 | [TithiNityasSoln](TithiNityasSoln/) | Unicode, UTF-8, C++20, CLI | ✅ Complete | [Log](TithiNityasSoln/DEVLOG.md) |
+| 2025-01-25 | [TithiNityasSoln](TithiNityasSoln/) | C++20, Modular Architecture, Unicode | 🔄 v2.0.0 | [Log](TithiNityasSoln/DEVLOG.md) |
 | TBD | WebAppSoln | Full-stack, REST API | 📋 Planned | - |
 | TBD | AlgorithmsSoln | Data structures, Algorithms | 📋 Planned | - |
+
+---
+
+## 2025-01-25 - TithiNityas Modular Refactoring
+
+### Quick Summary
+**Learned:** C++ project organization, header/implementation separation, static libraries, namespace design
+
+**Key Discovery:** Extracting pure data tables first (before logic) makes refactoring safer and easier to verify.
+
+**Achievement:** Transformed 950-line monolithic file into modular architecture:
+- `types.h` - Core data structures
+- `data.h/.cpp` - Reference data tables
+- Main file now 40% smaller, focused on CLI logic
+
+**Preparation:** Foundation for future web API integration and library reuse
+
+**Details:** See [TithiNityasSoln/DEVLOG.md - Phase 2](TithiNityasSoln/DEVLOG.md#2025-01-25---phase-2-modular-architecture-refactoring)
+
+**Commits:**
+- `refactor: Extract types and data tables into modular headers (v2.0.0 Phase 1)`
 
 ---
 
@@ -35,6 +56,13 @@
 
 ## Cross-Solution Insights
 
+### C++ Project Organization Patterns:
+1. **Start with data extraction** - Pure data (no dependencies) is safest to move first
+2. **Header-only for simple types** - POD structs don't need .cpp files
+3. **Separate .cpp for large data** - Reduces recompilation when data changes
+4. **Use namespaces** - Essential when code will be used as library
+5. **Meyer's singleton for tables** - Function-local static = thread-safe lazy init
+
 ### Encoding Best Practices Discovered:
 1. **Always use ASCII for error messages** in CLI tools (max compatibility)
 2. **UTF-8 for data/content** (IAST, international text)
@@ -45,6 +73,7 @@
 - `std::optional` + structured error handling is cleaner than exceptions
 - `std::string_view` for parsing avoids unnecessary copies
 - Fuzzy matching greatly improves UX
+- `inline constexpr` for header-only constants (C++17)
 
 ---
 

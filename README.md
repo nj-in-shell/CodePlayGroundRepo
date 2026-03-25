@@ -21,20 +21,21 @@ A collection of experimental projects, coding challenges, and learning exercises
 This repository follows Visual Studio's **Solution → Projects** model.
 Each Solution can contain multiple projects in different languages.
 
-```
-CodePlayGroundRepo/ 
-├── .gitignore              # Multi-language ignore rules 
-├── LICENSE                 # MIT License 
-├── README.md               # Repo-specific file
-├── TithiNityasSoln/        # ✅ Vedic Calendar Calculator 
-│   ├── TithiNityasSoln.sln 
-│   └── TithiNityasProj/    # C++20 project 
-│       ├── TithiNityasProj.cpp 
-│       └── TithiNityasProj.vcxproj
-│   ├── README.md         # Solution-specific overview 
-│   ├── DEVLOG.md
-└── [Future solutions...]   # Each major topic = 1 solution
-```
+CodePlayGroundRepo/
+├── .gitignore              # Multi-language ignore rules
+├── LICENSE                 # MIT License
+├── README.md               # Repository overview
+├── LEARNING_INDEX.md       # High-level learning index
+│
+└── TithiNityasSoln/        # ✅ Vedic Calendar Calculator
+    ├── TithiNityasSoln.sln # Visual Studio solution
+    ├── README.md           # Solution-specific usage guide
+    ├── DEVLOG.md           # Detailed technical notes
+    │
+    └── TithiNityasProj/    # C++20 project
+        ├── TithiNityasProj.cpp
+        ├── TithiNityasProj.vcxproj
+        └── TithiNityasProj.vcxproj.filters
 
 ### **Why This Structure?**
 - Each **Solution** (.sln) = one learning topic/project domain
